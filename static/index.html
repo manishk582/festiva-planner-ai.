@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Festiva Planner AI - Premium</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="background-effects">
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+      <div class="glow glow-3"></div>
+    </div>
+    
+    <main class="app-shell">
+      <aside class="planner-panel glass-panel" aria-label="Plan request">
+        <div class="brand-row">
+          <div class="brand-mark">F</div>
+          <div>
+            <h1>Festiva Planner AI</h1>
+            <p>Next-Gen Event Architecture</p>
+          </div>
+        </div>
+
+        <form id="planner-form" class="planner-form">
+          <div class="input-group">
+            <label for="description">Event Vision</label>
+            <textarea
+              id="description"
+              name="description"
+              rows="5"
+              spellcheck="true"
+            >Wedding in Bangalore, budget 10L with premium food, floral decor, and cinematic photography</textarea>
+          </div>
+
+          <div class="form-grid">
+            <div class="input-group">
+              <label for="event-type">Type</label>
+              <div class="select-wrapper">
+                <select id="event-type" name="eventType">
+                  <option value="">Auto Detect</option>
+                  <option>Wedding</option>
+                  <option>Corporate</option>
+                  <option>Birthday</option>
+                  <option>Anniversary</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="city">City</label>
+              <div class="select-wrapper">
+                <select id="city" name="city">
+                  <option value="">Auto Detect</option>
+                  <option>Bangalore</option>
+                  <option>Mumbai</option>
+                  <option>Delhi</option>
+                  <option>Hyderabad</option>
+                  <option>Chennai</option>
+                  <option>Pune</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="budget">Investment (INR)</label>
+            <input id="budget" name="budget" type="number" min="10000" step="10000" placeholder="1000000" />
+          </div>
+
+          <div class="input-group">
+            <label for="preferences">Curated Preferences</label>
+            <input id="preferences" name="preferences" type="text" placeholder="Gourmet food, elegant decor, boutique venue..." />
+          </div>
+
+          <div class="action-row">
+            <button class="primary-action pulse-btn" type="submit">
+              <span>Synthesize Plan</span>
+              <div class="btn-glow"></div>
+            </button>
+            <button class="secondary-action" type="button" id="sample-button">Try Sample</button>
+          </div>
+        </form>
+      </aside>
+
+      <section class="result-space" aria-live="polite">
+        <section class="summary-band glass-panel stagger-1">
+          <div class="summary-content">
+            <p class="eyebrow">AI Generated Architecture</p>
+            <h2 id="summary-title">Awaiting your vision...</h2>
+          </div>
+          <div class="status-container">
+            <div class="status-indicator"></div>
+            <div class="status-pill" id="status-pill">System Idle</div>
+          </div>
+        </section>
+
+        <section class="analytics-grid">
+            <article class="glass-panel chart-container stagger-2">
+                <div class="section-heading">
+                    <h3>Budget Allocation</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="budgetChart"></canvas>
+                </div>
+            </article>
+            <article class="glass-panel metric-cards-container stagger-3" id="budget-grid">
+               <div class="empty-state">Run synthesis to view analytics.</div>
+            </article>
+        </section>
+
+        <section class="workspace-grid">
+          <article class="glass-panel stagger-4">
+            <div class="section-heading">
+              <div class="heading-with-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <h3>Timeline</h3>
+              </div>
+              <span class="badge" id="timeline-count">0 steps</span>
+            </div>
+            <ol class="timeline-list animated-list" id="timeline-list"></ol>
+          </article>
+
+          <article class="glass-panel stagger-5">
+            <div class="section-heading">
+              <div class="heading-with-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                <h3>Checklist</h3>
+              </div>
+              <span class="badge" id="checklist-count">0 items</span>
+            </div>
+            <ul class="checklist animated-list" id="checklist-list"></ul>
+          </article>
+        </section>
+
+        <section class="glass-panel vendor-section stagger-6">
+          <div class="section-heading">
+            <div class="heading-with-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                <h3>Premium Vendor Network</h3>
+            </div>
+            <span class="badge highlight-badge" id="vendor-count">0 matches</span>
+          </div>
+          <div class="vendor-table-wrap">
+            <table class="vendor-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Vendor ID</th>
+                  <th>Location</th>
+                  <th>Est. Investment</th>
+                  <th>Rating</th>
+                  <th>AI Match Score</th>
+                </tr>
+              </thead>
+              <tbody id="vendor-table">
+                 <tr><td class="empty-state text-center" colspan="6">Awaiting parameters to search vendor network.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="workspace-grid">
+          <article class="glass-panel stagger-7">
+            <div class="section-heading">
+              <h3>Next Steps</h3>
+            </div>
+            <ul class="checklist animated-list" id="next-steps-list"></ul>
+          </article>
+
+          <article class="glass-panel stagger-8">
+            <div class="section-heading">
+              <h3>Knowledge Retrieval</h3>
+            </div>
+            <div class="knowledge-container">
+                <p class="knowledge-text" id="knowledge-context"></p>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
